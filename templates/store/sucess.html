@@ -1,0 +1,38 @@
+{% extends 'store/main.html' %} {% block content %}
+
+<div class="container" style="text-align: center; padding: 100px 20px">
+  <!-- Success Icon -->
+  <div style="font-size: 5rem; color: #8a8aff; margin-bottom: 20px">
+    <i class="fas fa-check-circle"></i>
+  </div>
+
+  <h1 style="color: #5d5d81; margin-bottom: 10px">Payment Successful!</h1>
+  <p style="color: #777; font-size: 1.1rem; margin-bottom: 30px">
+    Thank you for your purchase. Your order has been placed successfully.
+  </p>
+
+  <div
+    style="
+      background: #f3f0ff;
+      padding: 20px;
+      border-radius: 15px;
+      display: inline-block;
+      margin-bottom: 30px;
+    "
+  >
+    <p style="margin: 0; color: #5d5d81">
+      Payment ID: <strong>{{payment_id}}</strong>
+    </p>
+  </div>
+
+  <br />
+  <a
+    href="{% url 'store' %}"
+    class="buy-btn"
+    style="padding: 15px 40px; text-decoration: none"
+  >
+    Return to Shop
+  </a>
+</div>
+
+{% endblock %}

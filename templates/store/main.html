@@ -1,0 +1,202 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PASTELSTORE | 2026</title>
+
+    <!-- FontAwesome 6.5.1 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}" />
+
+    <script type="text/javascript">
+      var user = "{{request.user}}";
+    </script>
+
+    <style>
+      .nav-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 90%;
+        margin: auto;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+      }
+      .nav-item {
+        margin-right: 20px;
+        text-decoration: none;
+        color: #5d5d81;
+        font-size: 0.95rem;
+      }
+
+      .login-btn {
+        background-color: #8a8aff;
+        color: white !important;
+        padding: 5px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+      .register-btn {
+        color: #8a8aff !important;
+        font-weight: bold;
+        border: 1px solid #8a8aff;
+        padding: 4px 15px;
+        border-radius: 20px;
+      }
+
+      /* Logout Button Reset (matches other links) */
+      .logout-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #ff4d4d !important;
+        font-weight: bold;
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 0;
+        margin-right: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav
+      class="navbar"
+      style="
+        background-color: #f3f0ff;
+        border-bottom: 1px solid #e6e0ff;
+        padding: 15px 0;
+      "
+    >
+      <div class="container nav-flex">
+        <a
+          class="logo"
+          href="{% url 'store' %}"
+          style="
+            text-decoration: none;
+            color: #5d5d81;
+            font-weight: 800;
+            font-size: 1.5rem;
+          "
+        >
+          PASTEL<span style="color: #8a8aff">STORE</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="{% url 'store' %}" class="nav-item">Home</a>
+          <a
+            href="{% url 'store' %}?category=Electronics %26 Gadgets"
+            class="nav-item"
+            >Electronics</a
+          >
+          <a
+            href="{% url 'store' %}?category=Fashion %26 Accessories"
+            class="nav-item"
+            >Fashion</a
+          >
+          <a
+            href="{% url 'store' %}?category=Home %26 Lifestyle"
+            class="nav-item"
+            >Home</a
+          >
+
+          <!-- --- DYNAMIC LOGIN/REGISTER/LOGOUT SECTION --- -->
+          {% if user.is_authenticated %}
+          <span class="nav-item" style="color: #8a8aff; font-weight: bold"
+            >Hi, {{user.username}}</span
+          >
+
+          <!-- FIXED LOGOUT FOR DJANGO 6.0 (Uses POST Form) -->
+          <form
+            action="{% url 'logout' %}"
+            method="POST"
+            style="display: inline"
+          >
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+          </form>
+
+          {% else %}
+          <a href="{% url 'register' %}" class="nav-item register-btn"
+            >Register</a
+          >
+          <a href="{% url 'login' %}" class="nav-item login-btn">Login</a>
+          {% endif %}
+
+          <a href="{% url 'cart' %}" class="cart-pill">
+            Cart <span id="cart-total">{{cartItems}}</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- CONTENT -->
+    <div class="container" style="min-height: 80vh; padding-top: 30px">
+      {% block content %}{% endblock %}
+    </div>
+
+    <!-- FOOTER -->
+    <footer
+      class="footer"
+      style="
+        background-color: #f3f0ff;
+        padding: 50px 0;
+        border-top: 1px solid #e6e0ff;
+        margin-top: 50px;
+      "
+    >
+      <div
+        class="container footer-grid"
+        style="
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          text-align: center;
+        "
+      >
+        <div class="footer-col">
+          <h5 style="color: #8a8aff">About Us</h5>
+          <p style="font-size: 0.9rem; color: #777">
+            Trending styles for 2026.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5 style="color: #8a8aff">Support</h5>
+          <p style="font-size: 0.9rem; color: #777">help@pastelstore.com</p>
+        </div>
+        <div class="footer-col">
+          <h5 style="color: #8a8aff">Follow</h5>
+          <div style="font-size: 1.2rem; color: #5d5d81">
+            <i class="fab fa-instagram"></i> <i class="fab fa-facebook"></i>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JS: Add to Cart Logic -->
+    <script>
+      var updateBtns = document.getElementsByClassName("update-cart");
+      for (var i = 0; i < updateBtns.length; i++) {
+        updateBtns[i].addEventListener("click", function () {
+          var productId = this.dataset.product;
+          var action = this.dataset.action;
+          var url =
+            "/update_item/?productId=" + productId + "&action=" + action;
+
+          fetch(url)
+            .then((response) => response.json())
+            .then((data) => {
+              location.reload();
+            });
+        });
+      }
+    </script>
+  </body>
+</html>

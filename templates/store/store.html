@@ -1,0 +1,178 @@
+{% extends 'store/main.html' %} {% block content %} {% load static %}
+
+<!-- SECTION: Category Cards (Only shows on Home) -->
+{% if not request.GET.category %}
+<h2 style="text-align: center; color: #5d5d81; margin-bottom: 40px">
+  Shop by Category
+</h2>
+<div
+  class="product-grid"
+  style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px"
+>
+  <!-- Electronics -->
+  <div
+    class="product-card"
+    style="
+      background: white;
+      border-radius: 15px;
+      border: 1px solid #eee;
+      text-align: center;
+      overflow: hidden;
+      padding-bottom: 20px;
+    "
+  >
+    <img
+      src="{% static 'images/elect.jpg' %}"
+      style="width: 100%; height: 200px; object-fit: cover"
+    />
+    <h3>Electronics & Gadgets</h3>
+    <a
+      href="{% url 'store' %}?category=Electronics %26 Gadgets"
+      class="buy-now-btn"
+      >Shop Now</a
+    >
+  </div>
+  <!-- Fashion -->
+  <div
+    class="product-card"
+    style="
+      background: white;
+      border-radius: 15px;
+      border: 1px solid #eee;
+      text-align: center;
+      overflow: hidden;
+      padding-bottom: 20px;
+    "
+  >
+    <img
+      src="{% static 'images/fash.jpg' %}"
+      style="width: 100%; height: 200px; object-fit: cover"
+    />
+    <h3>Fashion & Accessories</h3>
+    <a
+      href="{% url 'store' %}?category=Fashion %26 Accessories"
+      class="buy-now-btn"
+      >Shop Now</a
+    >
+  </div>
+  <!-- Home -->
+  <div
+    class="product-card"
+    style="
+      background: white;
+      border-radius: 15px;
+      border: 1px solid #eee;
+      text-align: center;
+      overflow: hidden;
+      padding-bottom: 20px;
+    "
+  >
+    <img
+      src="{% static 'images/homes.jpg' %}"
+      style="width: 100%; height: 200px; object-fit: cover"
+    />
+    <h3>Home & Lifestyle</h3>
+    <a href="{% url 'store' %}?category=Home %26 Lifestyle" class="buy-now-btn"
+      >Shop Now</a
+    >
+  </div>
+</div>
+{% endif %}
+
+<!-- SECTION: Product List (Shows when category is clicked) -->
+{% if request.GET.category %}
+<div>
+  <a
+    href="{% url 'store' %}"
+    style="text-decoration: none; color: #8a8aff; font-weight: bold"
+  >
+    <i class="fas fa-arrow-left"></i> Back to All Categories
+  </a>
+  <h2 style="color: #5d5d81; margin-top: 20px">
+    Items in {{ request.GET.category }}
+  </h2>
+  <hr style="border: 1px solid #f3f0ff; margin-bottom: 30px" />
+
+  <div
+    class="product-grid"
+    style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px"
+  >
+    {% for product in products %}
+    <div
+      class="product-card"
+      style="
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #eee;
+        text-align: center;
+        overflow: hidden;
+        padding-bottom: 20px;
+      "
+    >
+      <!-- Medium Image Box -->
+      <div style="width: 100%; height: 200px; padding: 10px">
+        <img
+          src="{{ product.imageURL }}"
+          style="width: 100%; height: 100%; object-fit: contain"
+        />
+      </div>
+
+      <div class="card-body">
+        <h3 style="font-size: 1.1rem; margin: 10px 0">{{ product.name }}</h3>
+        <p style="color: #8a8aff; font-weight: bold">${{ product.price }}</p>
+
+        <!-- Side-by-Side Buttons -->
+        <div style="display: flex; gap: 10px; padding: 0 15px">
+          <button
+            data-product="{{product.id}}"
+            data-action="add"
+            class="add-btn update-cart"
+            style="
+              flex: 1;
+              background: #f3f0ff;
+              border: none;
+              padding: 10px;
+              border-radius: 5px;
+              cursor: pointer;
+              color: #5d5d81;
+              font-weight: bold;
+            "
+          >
+            Add to Cart
+          </button>
+          <a
+            href="{% url 'product_detail' product.id %}"
+            class="buy-btn"
+            style="
+              flex: 1;
+              background: #8a8aff;
+              color: white;
+              text-decoration: none;
+              padding: 10px;
+              border-radius: 5px;
+              font-weight: bold;
+              text-align: center;
+            "
+          >
+            Buy Now
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+<style>
+  .buy-now-btn {
+    background: #8a8aff;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+  }
+</style>
+
+{% endblock %}

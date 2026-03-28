@@ -1,0 +1,74 @@
+{% extends 'store/main.html' %} {% load static %} {% block content %}
+
+<div class="cart-container">
+  <h1 class="cart-page-title">Cart</h1>
+
+  <div class="cart-box-new">
+    <!-- Header Row -->
+    <div class="cart-row-new header">
+      <div style="flex: 4">Name</div>
+      <div style="flex: 1; text-align: center">Qty</div>
+      <div style="flex: 1; text-align: center">Price</div>
+      <div style="flex: 1; text-align: center">Remove</div>
+      <div style="flex: 1.5"></div>
+      <!-- Spacer for Button -->
+    </div>
+
+    {% for item in items %}
+    <div class="cart-row-new">
+      <!-- 1. Name & Image -->
+      <div style="flex: 4" class="item-meta-new">
+        <div class="grey-box">
+          <img class="cart-img-new" src="{{item.product.imageURL}}" />
+        </div>
+        <div class="item-text">
+          <p><strong>{{item.product.name}}</strong></p>
+          <small>Product - Pastel Edition</small>
+        </div>
+      </div>
+
+      <!-- 2. Quantity -->
+      <div style="flex: 1; text-align: center">
+        <div class="qty-selector-new">
+          <span>{{item.quantity}}</span>
+          <div class="qty-arrows-new">
+            <i
+              data-product="{{item.product.id}}"
+              data-action="add"
+              class="fas fa-chevron-up update-cart"
+            ></i>
+            <i
+              data-product="{{item.product.id}}"
+              data-action="remove"
+              class="fas fa-chevron-down update-cart"
+            ></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Price -->
+      <div style="flex: 1; text-align: center">
+        <p class="price-val">${{item.product.price|floatformat:0}}</p>
+      </div>
+
+      <!-- 4. Remove Column: Added the Trash Icon here -->
+      <div style="flex: 1; text-align: center">
+        <i
+          data-product="{{item.product.id}}"
+          data-action="remove"
+          class="fas fa-trash-alt remove-icon-new update-cart"
+        ></i>
+      </div>
+
+      <!-- 5. Purple Checkout Button: Changed the class name -->
+      <div style="flex: 1.5; text-align: right">
+        <a href="{% url 'checkout' %}" class="purple-btn-new">Checkout</a>
+      </div>
+    </div>
+    {% empty %}
+    <h3 style="text-align: center; padding: 50px">Your cart is empty!</h3>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock content %}

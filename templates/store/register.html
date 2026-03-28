@@ -1,0 +1,75 @@
+{% extends 'store/main.html' %} {% block content %}
+
+<div
+  class="row"
+  style="display: flex; justify-content: center; margin-top: 50px"
+>
+  <div class="col-lg-5" style="width: 100%; max-width: 450px">
+    <div
+      class="box-element"
+      style="
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        border: 1px solid #f3f0ff;
+        box-shadow: 0 4px 15px rgba(138, 138, 255, 0.1);
+      "
+    >
+      <h3 style="text-align: center; color: #5d5d81; margin-bottom: 20px">
+        Create Account
+      </h3>
+      <hr style="border: 1px solid #f3f0ff; margin-bottom: 30px" />
+
+      <form method="POST">
+        {% csrf_token %}
+
+        <!-- This shows the Username and Password fields -->
+        {{form.as_p}}
+
+        <!-- IMPORTANT: Manual Email input for Instamojo -->
+        <div style="margin-bottom: 20px">
+          <label style="font-weight: bold; color: #8a8aff">Email Address</label>
+          <input
+            type="email"
+            name="email"
+            placeholder="email@example.com"
+            required
+            style="
+              width: 100%;
+              padding: 12px;
+              margin-top: 5px;
+              border-radius: 8px;
+              border: 1px solid #ddd;
+            "
+          />
+        </div>
+
+        <input
+          type="submit"
+          value="Register Now"
+          style="
+            width: 100%;
+            background: #8a8aff;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+          "
+        />
+      </form>
+
+      <p style="text-align: center; margin-top: 20px; font-size: 0.9rem">
+        Already have an account?
+        <a
+          href="{% url 'login' %}"
+          style="color: #8a8aff; text-decoration: none; font-weight: bold"
+          >Login here</a
+        >
+      </p>
+    </div>
+  </div>
+</div>
+
+{% endblock content %}

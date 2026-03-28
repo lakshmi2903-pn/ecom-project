@@ -1,0 +1,334 @@
+/* --- GLOBAL STYLES --- */
+body {
+  background: #fdfbfb;
+  font-family: sans-serif;
+  margin: 0;
+  color: #5d5d81;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Light Purple Navbar */
+.navbar {
+  background: #f3f0ff;
+  padding: 15px 0;
+  border-bottom: 1px solid #e6e0ff;
+}
+.nav-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #5d5d81;
+}
+.logo span {
+  color: #8a8aff;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #5d5d81;
+  margin-left: 15px;
+  font-size: 0.9rem;
+}
+.nav-item.active {
+  color: #8a8aff;
+  font-weight: bold;
+}
+
+.cart-pill {
+  background: #e6e6fa;
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+.cart-pill span {
+  background: #8a8aff;
+  color: white;
+  padding: 2px 7px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+}
+
+/* Grid & Cards */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.product-card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  text-align: center;
+  overflow: hidden;
+  padding-bottom: 15px;
+}
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.price {
+  color: #8a8aff;
+  font-weight: bold;
+}
+
+.add-btn,
+.buy-btn {
+  background: #8a8aff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: bold;
+}
+.add-btn {
+  background: #e6e6fa;
+  color: #5d5d81;
+}
+
+/* Light Purple Footer */
+.footer {
+  background: #f3f0ff;
+  padding: 40px 0;
+  margin-top: 50px;
+  border-top: 1px solid #e6e0ff;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+.footer-col h5 {
+  color: #8a8aff;
+  margin-bottom: 10px;
+}
+
+/* --- SAMPLE INSPIRED CART STYLE (NO AGE COLUMN) --- */
+
+.cart-page-title {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.6rem;
+  color: #5d5d81;
+}
+
+.cart-box-new {
+  background: white;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.cart-row-new {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+}
+
+.cart-row-new.header {
+  padding: 15px 0;
+  font-weight: bold;
+  font-size: 0.9rem;
+  color: #888;
+  border-top: none;
+}
+
+/* Image in Grey Box */
+.grey-box {
+  background: #eeeeee;
+  padding: 8px;
+  border-radius: 10px;
+  margin-right: 15px;
+}
+
+.cart-img-new {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.item-meta-new {
+  display: flex;
+  align-items: center;
+}
+
+.item-text p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.item-text small {
+  color: #aaa;
+}
+
+/* Qty Box */
+.qty-selector-new {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+.qty-arrows-new {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10px;
+  font-size: 0.7rem;
+  cursor: pointer;
+  color: #8a8aff;
+}
+
+/* Icons & Prices */
+.remove-icon-new {
+  color: #666;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.remove-icon-new:hover {
+  color: #ff5555;
+}
+
+.price-val {
+  font-weight: 600;
+}
+
+/* --- UPDATED PURPLE STYLE --- */
+
+/* THE NEW PURPLE BUTTON */
+.purple-btn-new {
+  background-color: #8a8aff; /* Your Pastel Purple */
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  transition: 0.3s;
+  display: inline-block;
+}
+
+.purple-btn-new:hover {
+  background-color: #7070ff;
+  box-shadow: 0 4px 8px rgba(138, 138, 255, 0.3);
+}
+
+/* Ensure the trash icon is visible and clickable */
+.remove-icon-new {
+  color: #888;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.remove-icon-new:hover {
+  color: #ff5555; /* Red on hover to show it's for deleting */
+}
+
+/* Media Queries for Mobile */
+@media (max-width: 768px) {
+  .product-grid,
+  .footer-grid,
+  .nav-flex {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    text-align: center;
+  }
+  .nav-links a {
+    display: block;
+    margin: 10px 0;
+  }
+}
+/* --- CHECKOUT PAGE STYLES --- */
+.checkout-wrapper {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.shipping-box {
+  flex: 2;
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid #f3f0ff;
+}
+
+.summary-box {
+  flex: 1;
+  background: #f3f0ff; /* Light Purple Background */
+  padding: 25px;
+  border-radius: 15px;
+  height: fit-content;
+}
+
+.form-field {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-sizing: border-box; /* Keeps inputs inside the box */
+}
+
+.continue-btn {
+  background: #8a8aff;
+  color: white;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.continue-btn:hover {
+  background: #7070ff;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+  .checkout-wrapper {
+    flex-direction: column;
+  }
+}
+/* --- LOGIN & LOGOUT NAVBAR BUTTONS --- */
+.login-btn {
+  background-color: #8a8aff;
+  color: white !important;
+  padding: 8px 20px !important;
+  border-radius: 20px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background-color: #7070ff;
+  box-shadow: 0 4px 8px rgba(138, 138, 255, 0.3);
+}
+
+.logout-btn {
+  color: #ff5555 !important; /* Soft red for logout */
+  font-weight: bold;
+  margin-left: 15px;
+}
+
+.logout-btn:hover {
+  text-decoration: underline;
+}
+
+/* Fix for horizontal alignment in nav-links */
+.nav-links {
+  display: flex;
+  align-items: center;
+}

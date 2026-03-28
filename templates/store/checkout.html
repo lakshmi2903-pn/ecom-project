@@ -1,0 +1,87 @@
+{% extends 'store/main.html' %} {% block content %}
+
+<div class="checkout-wrapper">
+  <!-- Left Side: Shipping Form -->
+  <div class="shipping-box">
+    <h2 style="color: #5d5d81">Shipping Information</h2>
+    <hr style="border: 1px solid #f3f0ff; margin-bottom: 20px" />
+
+    <form id="form">
+      <input
+        class="form-field"
+        type="text"
+        name="address"
+        placeholder="Address..."
+      />
+      <div style="display: flex; gap: 15px">
+        <input
+          class="form-field"
+          type="text"
+          name="city"
+          placeholder="City..."
+        />
+        <input
+          class="form-field"
+          type="text"
+          name="state"
+          placeholder="State..."
+        />
+      </div>
+      <div style="display: flex; gap: 15px">
+        <input
+          class="form-field"
+          type="text"
+          name="zipcode"
+          placeholder="Zip code..."
+        />
+        <input
+          class="form-field"
+          type="text"
+          name="country"
+          placeholder="Country..."
+        />
+      </div>
+      <a
+        href="{% url 'process_payment' %}"
+        class="continue-btn"
+        style="display: block; text-align: center; text-decoration: none"
+      >
+        Pay Now with Instamojo
+      </a>
+    </form>
+  </div>
+
+  <!-- Right Side: Order Summary -->
+  <div class="summary-box">
+    <h3 style="color: #8a8aff; margin-top: 0">Order Summary</h3>
+    <hr style="border: 1px solid #e6e0ff; margin-bottom: 15px" />
+
+    {% for item in items %}
+    <div
+      style="display: flex; justify-content: space-between; margin-bottom: 10px"
+    >
+      <p style="margin: 0; font-size: 0.9rem">
+        {{item.product.name}} x{{item.quantity}}
+      </p>
+      <p style="margin: 0; font-weight: bold">
+        ${{item.get_total|floatformat:2}}
+      </p>
+    </div>
+    {% endfor %}
+
+    <hr style="border: 1px solid #e6e0ff; margin: 15px 0" />
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.2rem;
+        font-weight: bold;
+      "
+    >
+      <span>Total:</span>
+      <span>${{order.get_cart_total|floatformat:2}}</span>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

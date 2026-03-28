@@ -1,0 +1,80 @@
+{% extends 'store/main.html' %} {% load static %} {% block content %}
+
+<style>
+  .detail-container {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-top: 20px;
+  }
+  .detail-image {
+    flex: 1;
+    max-width: 500px;
+  }
+  .detail-image img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+  }
+  .detail-info {
+    flex: 1;
+  }
+  .detail-info h1 {
+    color: #5d5d81;
+    margin-top: 0;
+  }
+  .detail-price {
+    font-size: 2rem;
+    color: #8a8aff;
+    font-weight: bold;
+    margin: 20px 0;
+  }
+  .detail-description {
+    line-height: 1.6;
+    color: #777;
+    margin-bottom: 30px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    text-decoration: none;
+    color: #8a8aff;
+    font-weight: bold;
+  }
+</style>
+
+<a href="{% url 'store' %}" class="back-link"
+  ><i class="fas fa-arrow-left"></i> Back to Store</a
+>
+
+<div class="detail-container">
+  <div class="detail-image">
+    <img src="{{ product.imageURL }}" alt="{{ product.name }}" />
+  </div>
+
+  <div class="detail-info">
+    <h1>{{ product.name }}</h1>
+    <hr />
+    <p class="detail-price">${{ product.price }}</p>
+
+    <div class="detail-description">
+      <h4>Description</h4>
+      <p>{{ product.description|linebreaks }}</p>
+    </div>
+
+    <!-- This button works with your existing JavaScript in main.html -->
+    <button
+      data-product="{{ product.id }}"
+      data-action="add"
+      class="add-btn update-cart"
+      style="width: 100%; padding: 15px; font-size: 1.1rem"
+    >
+      Add to Cart
+    </button>
+  </div>
+</div>
+
+{% endblock content %}
